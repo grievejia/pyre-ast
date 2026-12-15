@@ -1,3 +1,7 @@
+## Unreleased
+
+- [API Breaking] Update to ppx_make 0.4.0, whose naming convention for `type t` changed: `make_t` is now `make`, and `make_<constructor>_of_t` is now `make_<constructor>`. Requires `ppx_make >= 0.4.0`.
+
 ## 0.1.11 (2024-7-8)
 
 - Fixed a major bug in 0.1.10 where the parser cannot differentiate `async def` and `def`. 

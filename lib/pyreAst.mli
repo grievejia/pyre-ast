@@ -1345,7 +1345,7 @@ end
     Consult documentation of {!module: TaglessFinal} for meanings of the various syntax constructs.
 
     Record/variant definitions are intentionally made [private] within this module. To construct
-    those records/variants, use the corresponding [make_t] constructor functions. *)
+    those records/variants, use the corresponding [make] constructor functions. *)
 module Concrete : sig
   (** See {!module: TaglessFinal.Position}. *)
   module Position : sig
@@ -1362,7 +1362,7 @@ module Concrete : sig
   module Identifier : sig
     type t [@@deriving sexp, compare, hash]
 
-    val make_t : string -> unit -> t
+    val make : string -> unit -> t
     val to_string : t -> string
   end
 
@@ -1381,33 +1381,33 @@ module Concrete : sig
       | ByteString of string
     [@@deriving sexp, compare, hash]
 
-    val make_none_of_t : unit -> t
-    val make_false_of_t : unit -> t
-    val make_true_of_t : unit -> t
-    val make_ellipsis_of_t : unit -> t
-    val make_integer_of_t : int -> t
-    val make_big_integer_of_t : string -> t
-    val make_float_of_t : float -> t
-    val make_complex_of_t : float -> t
-    val make_string_of_t : string -> t
-    val make_byte_string_of_t : string -> t
+    val make_none : unit -> t
+    val make_false : unit -> t
+    val make_true : unit -> t
+    val make_ellipsis : unit -> t
+    val make_integer : int -> t
+    val make_big_integer : string -> t
+    val make_float : float -> t
+    val make_complex : float -> t
+    val make_string : string -> t
+    val make_byte_string : string -> t
   end
 
   (** See {!module: TaglessFinal.ExpressionContext}. *)
   module ExpressionContext : sig
     type t = private Load | Store | Del [@@deriving sexp, compare, hash]
 
-    val make_load_of_t : unit -> t
-    val make_store_of_t : unit -> t
-    val make_del_of_t : unit -> t
+    val make_load : unit -> t
+    val make_store : unit -> t
+    val make_del : unit -> t
   end
 
   (** See {!module: TaglessFinal.BooleanOperator}. *)
   module BooleanOperator : sig
     type t = private And | Or [@@deriving sexp, compare, hash]
 
-    val make_and_of_t : unit -> t
-    val make_or_of_t : unit -> t
+    val make_and : unit -> t
+    val make_or : unit -> t
   end
 
   (** See {!module: TaglessFinal.BinaryOperator}. *)
@@ -1428,29 +1428,29 @@ module Concrete : sig
       | FloorDiv
     [@@deriving sexp, compare, hash]
 
-    val make_add_of_t : unit -> t
-    val make_sub_of_t : unit -> t
-    val make_mult_of_t : unit -> t
-    val make_matmult_of_t : unit -> t
-    val make_div_of_t : unit -> t
-    val make_mod_of_t : unit -> t
-    val make_pow_of_t : unit -> t
-    val make_lshift_of_t : unit -> t
-    val make_rshift_of_t : unit -> t
-    val make_bitor_of_t : unit -> t
-    val make_bitxor_of_t : unit -> t
-    val make_bitand_of_t : unit -> t
-    val make_floordiv_of_t : unit -> t
+    val make_add : unit -> t
+    val make_sub : unit -> t
+    val make_mult : unit -> t
+    val make_matmult : unit -> t
+    val make_div : unit -> t
+    val make_mod : unit -> t
+    val make_pow : unit -> t
+    val make_lshift : unit -> t
+    val make_rshift : unit -> t
+    val make_bitor : unit -> t
+    val make_bitxor : unit -> t
+    val make_bitand : unit -> t
+    val make_floordiv : unit -> t
   end
 
   (** See {!module: TaglessFinal.UnaryOperator}. *)
   module UnaryOperator : sig
     type t = private Invert | Not | UAdd | USub [@@deriving sexp, compare, hash]
 
-    val make_invert_of_t : unit -> t
-    val make_not_of_t : unit -> t
-    val make_uadd_of_t : unit -> t
-    val make_usub_of_t : unit -> t
+    val make_invert : unit -> t
+    val make_not : unit -> t
+    val make_uadd : unit -> t
+    val make_usub : unit -> t
   end
 
   (** See {!module: TaglessFinal.ComparisonOperator}. *)
@@ -1458,16 +1458,16 @@ module Concrete : sig
     type t = private Eq | NotEq | Lt | Lte | Gt | Gte | Is | IsNot | In | NotIn
     [@@deriving sexp, compare, hash]
 
-    val make_eq_of_t : unit -> t
-    val make_noteq_of_t : unit -> t
-    val make_lt_of_t : unit -> t
-    val make_lte_of_t : unit -> t
-    val make_gt_of_t : unit -> t
-    val make_gte_of_t : unit -> t
-    val make_is_of_t : unit -> t
-    val make_isnot_of_t : unit -> t
-    val make_in_of_t : unit -> t
-    val make_notin_of_t : unit -> t
+    val make_eq : unit -> t
+    val make_noteq : unit -> t
+    val make_lt : unit -> t
+    val make_lte : unit -> t
+    val make_gt : unit -> t
+    val make_gte : unit -> t
+    val make_is : unit -> t
+    val make_isnot : unit -> t
+    val make_in : unit -> t
+    val make_notin : unit -> t
   end
 
   (** See {!module: TaglessFinal.ImportAlias}. *)
